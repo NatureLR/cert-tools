@@ -1,0 +1,35 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cert-tools
+spec:
+  selector:
+    matchLabels:
+      app: cert-tools
+  template:
+    metadata:
+      labels:
+        app: cert-tools
+    spec:
+      containers:
+      - name: cert-tools
+        # 此处需要替换为docker镜像地址
+        image: <Image>
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        #ports:
+        #- containerPort: <Port>
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cert-tools
+spec:
+  selector:
+    app: cert-tools
+  ports:
+  #- port: <Port>
+  #  targetPort: <Target Port>

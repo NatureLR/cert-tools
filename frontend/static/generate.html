@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>证书生成器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topnav">
+      <a class="nav-button" href="/">解析证书</a>
+      <a class="nav-button active" href="/generate.html">生成证书</a>
+    </div>
+    <h1>证书生成器</h1>
+
+    <div class="controls">
+      <label>域名（Domain）：</label>
+      <input id="genDomain" type="text" placeholder="example.com" />
+    </div>
+
+    <div class="controls">
+      <label>有效期（天）：</label>
+      <input id="genValidity" type="number" value="365" />
+    </div>
+
+    <div class="controls">
+      <label>IP 地址（逗号分隔，可选）：</label>
+      <input id="genIPs" type="text" placeholder="192.168.1.1,10.0.0.1" />
+    </div>
+
+    <div class="controls">
+      <label>可选：提供 CA（如果提供则使用该 CA 签名，否则服务器会自动生成 CA）</label>
+      <label>CA 证书 PEM（可选，若提供必须同时提供 CA 私钥）</label>
+      <textarea id="caCertInput" placeholder="-----BEGIN CERTIFICATE-----\n... (可选)"></textarea>
+      <label>CA 私钥 PEM（可选）</label>
+      <textarea id="caKeyInput" placeholder="-----BEGIN RSA PRIVATE KEY-----\n... (可选)"></textarea>
+    </div>
+
+    <div id="genError" aria-live="polite" style="display:none" class="error"></div>
+
+    <div class="controls" style="display:flex; gap:8px; align-items:center">
+      <button id="genBtn" class="btn btn-primary">生成证书</button>
+    </div>
+
+    <div class="controls">
+      <label>证书 PEM：</label>
+      <textarea id="certPem" readonly></textarea>
+      <div style="display:flex; gap:8px;">
+        <button id="copyCertBtn" class="btn btn-secondary">复制</button>
+        <button id="downloadCert" class="btn btn-secondary">下载</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label>私钥 PEM：</label>
+      <textarea id="keyPem" readonly></textarea>
+      <div style="display:flex; gap:8px;">
+        <button id="copyKeyBtn" class="btn btn-secondary">复制</button>
+        <button id="downloadKey" class="btn btn-secondary">下载</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label>返回的 CA 证书 PEM：</label>
+      <textarea id="caCertOut" readonly></textarea>
+      <div style="display:flex; gap:8px;">
+        <button id="copyCaCertBtn" class="btn btn-secondary">复制</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label>返回的 CA 私钥 PEM（若服务器生成或提供则返回）</label>
+      <textarea id="caKeyOut" readonly></textarea>
+      <div style="display:flex; gap:8px;">
+        <button id="copyCaKeyBtn" class="btn btn-secondary">复制</button>
+      </div>
+    </div>
+
+    <div class="note">注意：生成为自签名证书，仅用于测试。</div>
+  </div>
+
+  <script src="generate.js"></script>
+</body>
+</html>

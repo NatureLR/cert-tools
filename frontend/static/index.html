@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>证书解析前端</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topnav">
+      <a class="nav-button active" href="/">解析证书</a>
+      <a class="nav-button" href="/generate.html">生成证书</a>
+    </div>
+
+    <div class="controls">
+      <label>从文件上传 PEM 证书：</label>
+      <input id="fileInput" type="file" accept=".pem,.crt,.cer" />
+      <!-- 上传区（按钮统一位于下方） -->
+    </div>
+
+    <div class="controls">
+      <label>或直接粘贴 PEM 内容：</label>
+      <textarea id="pemText" placeholder="在此粘贴证书 PEM（以 -----BEGIN CERTIFICATE----- 开头）"></textarea>
+      <!-- paste area uses same unified send button (功能合并到 #sendBtn) -->
+    </div>
+    <!-- 解析按钮：放在上传和粘贴区域之后，统一触发 -->
+    <div style="display:flex; gap:8px; margin:12px 0;">
+      <button id="sendBtn" class="btn btn-primary control-action">解析</button>
+    </div>
+
+    <div id="result">
+      <h2>解析结果</h2>
+      <div class="result-controls" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="showTableBtn" class="small">表格视图</button>
+        <button id="showRawBtn" class="small">原始 JSON</button>
+        <button id="copyRawBtn" class="small">复制 JSON</button>
+      </div>
+
+      <div id="certTable" aria-live="polite">尚无结果</div>
+      <pre id="output" style="display:none"></pre>
+    </div>
+
+    
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
