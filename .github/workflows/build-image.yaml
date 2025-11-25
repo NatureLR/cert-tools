@@ -7,7 +7,7 @@ on:
     branches:
       - master # 触发分支
 env:
-  REPO: <repo> #  docker仓库类似 naturelingran/net-echo
+  REPO: naturelr/cert-tools #  docker仓库类似 naturelingran/net-echo
 
 jobs:
   docker:
